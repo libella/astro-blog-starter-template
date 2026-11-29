@@ -1,7 +1,7 @@
 ---
 const today = new Date();
 const imdb = 'https://www.imdb.com/name/nm3898639/';
-const email = 'hello@cinetsvet.com'; // TODO: replace with your real address
+const email = 'hello@cinetsvet.com';
 ---
 
 <footer>
@@ -12,6 +12,7 @@ const email = 'hello@cinetsvet.com'; // TODO: replace with your real address
 		<nav class="links" aria-label="Footer">
 			<a href={imdb} target="_blank" rel="noopener">IMDb</a>
 			<a href={`mailto:${email}`}>Email</a>
+			<a href="/impressum/">Impressum</a>
 		</nav>
 	</div>
 </footer>
@@ -47,8 +48,11 @@ const email = 'hello@cinetsvet.com'; // TODO: replace with your real address
 		font-size: 0.8rem;
 		letter-spacing: 0.14em;
 		text-transform: uppercase;
+		transition: color 200ms var(--ease-out);
 	}
-	.links a:hover {
-		color: #fff;
+	@media (hover: hover) and (pointer: fine) {
+		.links a:hover {
+			color: #fff;
+		}
 	}
 </style>

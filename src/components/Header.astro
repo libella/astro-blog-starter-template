@@ -56,20 +56,30 @@ const imdb = 'https://www.imdb.com/name/nm3898639/';
 		text-transform: uppercase;
 		padding: 0.4rem 0;
 		border-bottom: 1px solid transparent;
-		transition: color 0.2s ease, border-color 0.2s ease;
-	}
-	.links a:hover {
-		color: #fff;
-		border-bottom-color: #d6a05a;
+		transition:
+			color 200ms var(--ease-out),
+			border-color 200ms var(--ease-out),
+			background-color 200ms var(--ease-out),
+			transform 160ms var(--ease-out);
 	}
 	.links .imdb {
 		color: #d6a05a;
 		border: 1px solid #d6a05a;
 		padding: 0.4rem 0.9rem;
 	}
-	.links .imdb:hover {
-		background: #d6a05a;
-		color: #0b0b0c;
+	.links .imdb:active {
+		transform: scale(0.97);
+	}
+	/* Hover only for a real mouse: on touch screens it would stick */
+	@media (hover: hover) and (pointer: fine) {
+		.links a:hover {
+			color: #fff;
+			border-bottom-color: #d6a05a;
+		}
+		.links .imdb:hover {
+			background: #d6a05a;
+			color: #0b0b0c;
+		}
 	}
 	@media (max-width: 640px) {
 		.links {

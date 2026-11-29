@@ -1,0 +1,71 @@
+---
+// Impressum gemäß § 5 DDG.
+// TODO: add a phone number under "Kontakt" (§ 5 DDG asks for a second fast
+// way to reach the provider besides e-mail).
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+<!doctype html>
+<html lang="de">
+  <head>
+    <BaseHead
+      title="Impressum — Evgenii Tsvetkov"
+      description="Impressum und Anbieterkennzeichnung von cinetsvet.com, Evgenii Tsvetkov, Director of Photography, Berlin."
+    />
+  </head>
+  <body>
+    <Header />
+    <main class="legal">
+      <h1>Impressum</h1>
+
+      <h2>Angaben gemäß § 5 DDG</h2>
+      <p>
+        Evgenii Tsvetkov<br />
+        Director of Photography / Kameramann<br />
+        Quedlinburger Str. 77<br />
+        12627 Berlin<br />
+        Deutschland
+      </p>
+
+      <h2>Kontakt</h2>
+      <p>
+        E-Mail: <a href="mailto:hello@cinetsvet.com">hello@cinetsvet.com</a>
+      </p>
+
+      <h2>Umsatzsteuer-ID</h2>
+      <p>
+        Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz:<br />
+        DE361407532
+      </p>
+
+      <h2>Haftung für Links</h2>
+      <p>
+        Diese Website enthält Links zu externen Websites Dritter (z. B. IMDb), auf deren Inhalte
+        ich keinen Einfluss habe. Für die Inhalte der verlinkten Seiten ist stets der jeweilige
+        Anbieter oder Betreiber verantwortlich.
+      </p>
+
+      <h2>Urheberrecht</h2>
+      <p>
+        Alle Filmstills, Fotos und Texte auf dieser Website unterliegen dem Urheberrecht der
+        jeweiligen Rechteinhaber. Eine Verwendung ohne vorherige schriftliche Zustimmung ist nicht
+        gestattet.
+      </p>
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style>
+  .legal {
+    max-width: 42rem;
+    margin: 0 auto;
+    padding: 4rem 1.5rem;
+    line-height: 1.6;
+  }
+  .legal h2 {
+    margin-top: 2rem;
+    font-size: 1.1rem;
+  }
+</style>

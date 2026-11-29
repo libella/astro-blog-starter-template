@@ -14,15 +14,38 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 // Put a 1200x630 still from your work at public/og-image.jpg
 const { title, description, image = '/og-image.jpg' } = Astro.props;
 
+const site = Astro.site?.toString() ?? 'https://cinetsvet.com/';
 const personSchema = {
 	'@context': 'https://schema.org',
-	'@type': 'Person',
-	name: 'Evgenii Tsvetkov',
-	jobTitle: 'Director of Photography',
-	description,
-	url: Astro.site?.toString(),
-	address: { '@type': 'PostalAddress', addressLocality: 'Berlin', addressCountry: 'DE' },
-	sameAs: ['https://www.imdb.com/name/nm3898639/'],
+	'@graph': [
+		{
+			'@type': 'Person',
+			'@id': `${site}#person`,
+			name: 'Evgenii Tsvetkov',
+			jobTitle: 'Director of Photography',
+			description:
+				'Berlin-based Director of Photography (cinematographer) with 20+ years in feature films, high-end series and short films.',
+			url: site,
+			image: new URL('/og-image.jpg', site).toString(),
+			email: 'mailto:hello@cinetsvet.com',
+			address: { '@type': 'PostalAddress', addressLocality: 'Berlin', addressCountry: 'DE' },
+			knowsLanguage: ['en', 'ru'],
+			hasOccupation: {
+				'@type': 'Occupation',
+				name: 'Cinematographer',
+				alternateName: ['Director of Photography', 'DoP', 'DP', 'Kameramann'],
+			},
+			sameAs: ['https://www.imdb.com/name/nm3898639/'],
+		},
+		{
+			'@type': 'WebSite',
+			'@id': `${site}#website`,
+			url: site,
+			name: 'Evgenii Tsvetkov — Director of Photography',
+			inLanguage: 'en',
+			publisher: { '@id': `${site}#person` },
+		},
+	],
 };
 ---
 
@@ -30,7 +53,10 @@ const personSchema = {
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <meta name="theme-color" content="#0b0b0c" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
 <meta name="generator" content={Astro.generator} />
 
 <!-- Font preloads -->

@@ -12,6 +12,9 @@
 	--text: #e9e6e1;
 	--muted: #b9b5ae;
 	--white: #fff;
+	/* Motion curves: strong ease-out for UI, ease-in-out for on-screen movement */
+	--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+	--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
 @font-face {
 	font-family: "Atkinson";

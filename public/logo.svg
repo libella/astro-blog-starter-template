@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="130 60 1020 1160"><defs><mask id="m"><rect x="-2000" y="-2000" width="6000" height="6000" fill="#fff"/><line x1="773.2" y1="574.1" x2="1602.5" y2="-199.3" stroke="#000" stroke-width="20" stroke-linecap="butt"/><line x1="666.1" y1="541.4" x2="1750.5" y2="872.9" stroke="#000" stroke-width="20" stroke-linecap="butt"/><line x1="640.9" y1="432.3" x2="896.0" y2="1537.2" stroke="#000" stroke-width="20" stroke-linecap="butt"/><line x1="722.8" y1="355.9" x2="-106.5" y2="1129.3" stroke="#000" stroke-width="20" stroke-linecap="butt"/><line x1="829.9" y1="388.6" x2="-254.5" y2="57.1" stroke="#000" stroke-width="20" stroke-linecap="butt"/><line x1="855.1" y1="497.7" x2="600.0" y2="-607.2" stroke="#000" stroke-width="20" stroke-linecap="butt"/><polygon points="855.1,497.7 773.2,574.1 666.1,541.4 640.9,432.3 722.8,355.9 829.9,388.6" fill="#000"/></mask></defs><circle cx="748" cy="465" r="378" fill="#6ee85a" mask="url(#m)"/>
+  <g fill="none" stroke="#6ee85a" stroke-width="28" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M565 790 L160 1190"/>
+    <path d="M395 925 C 250 890, 150 760, 205 640 C 330 690, 410 800, 395 925 Z"/>
+    <path d="M370 860 C 330 790, 290 740, 255 700"/>
+    <path d="M440 960 C 560 860, 740 870, 830 1035 C 690 1100, 520 1090, 440 960 Z"/>
+    <path d="M520 945 C 610 925, 700 945, 760 990"/>
+  </g></svg>

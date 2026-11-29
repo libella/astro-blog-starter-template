@@ -5,10 +5,10 @@ import Footer from '../components/Footer.astro';
 
 const title = 'Evgenii Tsvetkov — Director of Photography (DoP) in Berlin';
 const description =
-  'Berlin-based Director of Photography for feature films, high-end series and shorts. 20+ years on set. Core of the World, My Mother's Penguins.';
+  'Berlin-based Director of Photography for feature films, high-end series and shorts. 20+ years on set. Gold Diggers, My Mother\u2019s Penguins.';
 
 const imdb = 'https://www.imdb.com/name/nm3898639/';
-const email = 'hello@cinetsvet.com'; // TODO: replace with your real address
+const email = 'hello@cinetsvet.com';
 
 const featured = [
   {
@@ -164,12 +164,16 @@ const strengths = [
           mask-image: linear-gradient(180deg, transparent 0%, #000 30%);
         }
       }
-      .eyebrow {
+      /* Role line lives inside the H1 (name + profession + city for search) */
+      h1 .role {
+        display: block;
+        margin-top: 1.1rem;
+        font-size: 0.78rem;
+        font-weight: 400;
+        line-height: 1.4;
         letter-spacing: 0.28em;
         text-transform: uppercase;
-        font-size: 0.78rem;
         color: #d6a05a;
-        margin: 0 0 1.2rem;
       }
       h1 {
         font-size: clamp(2.6rem, 8vw, 5.5rem);
@@ -199,16 +203,29 @@ const strengths = [
         letter-spacing: 0.08em;
         text-transform: uppercase;
         font-size: 0.8rem;
-        transition: all 0.2s ease;
+        transition:
+          background-color 160ms var(--ease-out),
+          color 160ms var(--ease-out),
+          border-color 160ms var(--ease-out),
+          transform 160ms var(--ease-out);
       }
-      .btn.primary,
-      .btn:hover {
+      .btn:active {
+        transform: scale(0.97);
+      }
+      .btn.primary {
         background: #d6a05a;
         color: #0b0b0c;
       }
-      .btn.primary:hover {
-        background: transparent;
-        color: #d6a05a;
+      /* Hover only for a real mouse: on touch screens it would stick */
+      @media (hover: hover) and (pointer: fine) {
+        .btn:hover {
+          background: #d6a05a;
+          color: #0b0b0c;
+        }
+        .btn.primary:hover {
+          background: #e2b273;
+          border-color: #e2b273;
+        }
       }
       h2 {
         font-size: 0.85rem;
@@ -267,6 +284,10 @@ const strengths = [
         padding: 1rem 0;
         border-bottom: 1px solid #26262a;
         color: #b9b5ae;
+        transition:
+          background-color 200ms var(--ease-out),
+          opacity 600ms var(--ease-out),
+          transform 600ms var(--ease-out);
       }
       .earlier li strong {
         color: #fff;
@@ -328,10 +349,27 @@ const strengths = [
         margin-bottom: 1.4rem;
       }
       .contact .big {
+        display: inline-block;
         font-size: clamp(1.8rem, 5vw, 3rem);
         color: #fff;
         text-decoration: none;
         border-bottom: 1px solid #d6a05a;
+        transition:
+          color 200ms var(--ease-out),
+          border-color 200ms var(--ease-out),
+          transform 160ms var(--ease-out);
+      }
+      .contact .big:active {
+        transform: scale(0.98);
+      }
+      @media (hover: hover) and (pointer: fine) {
+        .contact .big:hover {
+          color: #d6a05a;
+          border-bottom-color: #fff;
+        }
+        .earlier li:hover {
+          background: rgba(255, 255, 255, 0.025);
+        }
       }
       .contact p {
         color: #8a867f;
@@ -353,6 +391,52 @@ const strengths = [
           padding: 3.5rem 1.25rem;
         }
       }
+
+      /* ---------- Motion ------------------------------------------------
+         One authored moment: the hero still settles out of the fog once,
+         the text follows in a short non-uniform stagger. */
+      @keyframes hero-settle {
+        from { opacity: 0; transform: scaleX(-1) scale(1.04); filter: blur(6px); }
+        to { opacity: 1; transform: scaleX(-1) scale(1); filter: blur(0); }
+      }
+      @keyframes rise {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes fade {
+        from { opacity: 0; }
+      }
+      .hero-img {
+        animation: hero-settle 1400ms var(--ease-out) both;
+        transform-origin: 50% 100%;
+      }
+      .hero-text .wrap > * {
+        animation: rise 600ms var(--ease-out) both;
+      }
+      .hero-text .wrap > :nth-child(1) { animation-delay: 150ms; }
+      .hero-text .wrap > :nth-child(2) { animation-delay: 240ms; }
+      .hero-text .wrap > :nth-child(3) { animation-delay: 310ms; }
+
+      /* Scroll reveal, added by the script at the end of the page */
+      .reveal {
+        opacity: 0;
+        transform: translateY(12px);
+        transition:
+          opacity 600ms var(--ease-out),
+          transform 600ms var(--ease-out);
+      }
+      .reveal.is-in {
+        opacity: 1;
+        transform: none;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .hero-img { animation: none; }
+        .hero-text .wrap > * { animation-name: fade; animation-duration: 300ms; }
+        .reveal { transform: none; }
+        .btn:active,
+        .contact .big:active { transform: none; }
+      }
     </style>
   </head>
   <body>
@@ -370,9 +454,7 @@ const strengths = [
         <div class="hero-shade"></div>
         <div class="hero-text">
           <div class="wrap">
-            <p class="eyebrow">Director of Photography · Berlin</p>
-            #<h1>Evgenii<br />Tsvetkov </h1>
-            <h1>Evgenii Tsvetkov <span>Director of Photography · Berlin</span></h1>
+            <h1>Evgenii<br />Tsvetkov <span class="role">Director of Photography · Berlin</span></h1>
             <p class="lede">
               Cinematographer with more than twenty years of experience in features, high-end series and
               short films. I build images that serve the story and keep a production on schedule.
@@ -475,5 +557,34 @@ const strengths = [
       </section>
     </main>
     <Footer />
+    <script>
+      // Reveal the work grid (as one block: its cells sit on a coloured gap, so
+      // fading single cards would flash grey boxes) and the earlier-credits rows
+      // with a short stagger, once, when they scroll into view.
+      const groups = [document.querySelectorAll('.grid'), document.querySelectorAll('.earlier > li')];
+      if ('IntersectionObserver' in window) {
+        const steps = [0, 50, 90, 120, 145, 165];
+        groups.forEach((items) =>
+          items.forEach((el, i) => {
+            el.classList.add('reveal');
+            (el as HTMLElement).style.transitionDelay = `${steps[i % steps.length]}ms`;
+          })
+        );
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((e) => {
+              if (!e.isIntersecting) return;
+              const el = e.target as HTMLElement;
+              el.classList.add('is-in');
+              io.unobserve(el);
+              // drop the stagger delay so later hovers react instantly
+              setTimeout(() => (el.style.transitionDelay = ''), 800);
+            });
+          },
+          { rootMargin: '0px 0px -80px 0px' }
+        );
+        groups.forEach((items) => items.forEach((el) => io.observe(el)));
+      }
+    </script>
   </body>
 </html>
